@@ -1,52 +1,75 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1c"><title>Survival LIVE</title>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101b3b"><title>Pixel Quest LIVE</title>
 <style>
-:root{color-scheme:dark;--gold:#ffd166;--cyan:#62e6dc;--muted:#aab8d5}
-*{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(ellipse at top,#26365d,#090d1c 70%);color:#fff;font-family:Arial,sans-serif;text-align:center}main{max-width:760px;margin:auto}h1{color:var(--gold);font-size:clamp(34px,8vw,54px);margin:10px 0 5px;text-shadow:0 5px 25px #ffd16633}.sub{color:#c3cee5;margin:0 0 18px}.eyebrow{letter-spacing:3px;color:var(--cyan);font-size:11px;font-weight:800}.panel{background:linear-gradient(145deg,#192442,#10182c);border:1px solid #ffffff20;border-radius:22px;padding:17px;box-shadow:0 18px 50px #0006}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1529;border:1px solid #ffffff10;border-radius:13px;padding:11px}.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.stat strong{font-size:25px;display:block;margin-top:3px}.arena{height:250px;margin-top:14px;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(#142746 0%,#263d5a 65%,#31513c 65%,#172b21 100%);border:1px solid #ffffff20}.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:39px 39px;opacity:.32}.moon{position:absolute;right:13%;top:24px;width:40px;height:40px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 35px #ffe9a877}.arena-title{position:absolute;top:12px;left:13px;color:#dce8ff;font-size:10px;letter-spacing:1px;font-weight:bold}.road{position:absolute;bottom:43px;left:5%;right:5%;height:6px;border-radius:8px;background:#ffffff40}.runner{position:absolute;left:5%;bottom:46px;font-size:49px;transform:translateX(-50%);transition:left .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 5px 5px #0008);z-index:2}.flag{position:absolute;right:4%;bottom:48px;font-size:35px}.obstacle{position:absolute;left:47%;bottom:46px;font-size:27px;opacity:.85}.bar{height:12px;background:#0b1222;border-radius:20px;margin:17px 0 5px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .35s}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}.section-title{text-align:left;font-size:15px;margin:20px 0 10px}.name-row{display:flex;gap:8px;margin:10px 0}.name-row input{min-width:0;flex:1;background:#0b1325;border:1px solid #ffffff24;color:#fff;border-radius:11px;padding:12px;font:inherit}.gifts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.gift{padding:12px;border:1px solid #ffffff25;border-radius:13px;background:#26375c;color:white;text-align:left;display:flex;align-items:center;gap:10px;font-size:14px}.gift:active,.action:active{transform:scale(.98)}.gift .emoji{font-size:27px}.gift small{display:block;color:#c1cce1;margin-top:3px}.lion{background:#59451e}.actions{display:flex;gap:9px;margin-top:13px}.action{flex:1;padding:12px;border:0;border-radius:11px;font-weight:bold;background:var(--gold);color:#171717}.action.secondary{background:#293653;color:white}#message,#board,#events{background:#0b1325;border-radius:12px;padding:12px;margin-top:11px;min-height:43px}#message{color:#dce8ff}#board{text-align:left}.entry{display:flex;justify-content:space-between;gap:10px;padding:8px 3px;border-bottom:1px solid #ffffff14}.entry:last-child{border:0}.entry b{color:var(--gold)}#events{text-align:left;color:#b9c7e1;font-size:12px;max-height:125px;overflow:auto}.event{padding:5px 0;border-bottom:1px solid #ffffff10}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 3px 0}.live-pill{display:inline-block;border:1px solid #62e6dc66;color:var(--cyan);padding:5px 9px;border-radius:30px;font-size:10px;letter-spacing:1px;margin-top:8px}
-@media(max-width:420px){body{padding:11px}.panel{padding:12px}.arena{height:220px}.stat{padding:9px}.stat strong{font-size:21px}.gift{padding:10px}.actions{flex-direction:column}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b3b;color:#fff;font-family:system-ui,Arial}body{display:flex;align-items:center;justify-content:center}#wrap{width:min(100vw,1200px);position:relative;padding:10px}header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 2px 8px;flex-wrap:wrap}h1{font-size:clamp(18px,3vw,27px);margin:0;color:#ffe27a;text-shadow:0 3px #8c4a24;letter-spacing:1px}.stats{display:flex;gap:7px}.pill{background:#17264c;border:1px solid #ffffff25;border-radius:12px;padding:6px 11px;font-weight:800;font-size:13px}.pill b{color:#ffe27a}#gamebox{position:relative;border:4px solid #263d70;border-radius:16px;overflow:hidden;box-shadow:0 18px 70px #0009;background:#78d8ff}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none}#overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#07132dbb;text-align:center;padding:20px}#overlay.hidden{display:none}.modal{max-width:480px;background:#17264c;border:2px solid #ffe27a;border-radius:20px;padding:22px;box-shadow:0 12px 40px #0008}.modal h2{color:#ffe27a;margin:0 0 8px;font-size:clamp(24px,5vw,38px)}.modal p{line-height:1.5;color:#d9e8ff}.mainbtn{border:0;border-radius:12px;background:linear-gradient(#ffdf70,#ff9d35);color:#542b13;font-weight:1000;font-size:17px;padding:12px 24px;cursor:pointer;box-shadow:0 5px #a95026}.hint{font-size:12px;color:#d7e6ff;margin:8px 4px 0;text-align:center}.touch{position:absolute;inset:auto 12px 12px;display:none;justify-content:space-between;pointer-events:none}.cluster{display:flex;gap:10px;align-items:end}.touch button{pointer-events:auto;width:58px;height:58px;border:2px solid #ffffff80;border-radius:18px;background:#142b58bb;color:white;font-size:25px;font-weight:900;touch-action:none;user-select:none}.touch .jump{width:72px;height:72px;border-radius:50%;background:#ffad3dce;color:#51270e;border-color:#fff}.bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.giftrow{display:flex;gap:6px;flex-wrap:wrap}.giftrow button,.smallbtn{background:#1b2d56;border:1px solid #ffffff35;color:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:12px}.giftrow button:active,.smallbtn:active{transform:translateY(2px)}@media(pointer:coarse){.touch{display:flex}.hint{display:none}}@media(max-width:600px){#wrap{padding:5px}.pill{font-size:11px;padding:5px 8px}.touch button{width:51px;height:51px}.touch .jump{width:65px;height:65px}.bottom{margin-top:5px}}
 </style></head>
-<body><main><div class="eyebrow">LE CHAT PREND LE CONTRÔLE</div><h1>⚡ SURVIVAL LIVE</h1><p class="sub">Les cadeaux font avancer le héros jusqu'à l'arrivée.</p><span class="live-pill">MODE DÉMO — PRÊT POUR L'INTÉGRATION LIVE</span>
-<section class="panel" style="margin-top:14px">
-<div class="stats"><div class="stat"><small>Progression</small><strong id="percent">0%</strong></div><div class="stat"><small>Cadeaux reçus</small><strong id="count">0</strong></div><div class="stat"><small>Pas restants</small><strong id="left">100</strong></div></div>
-<div class="arena"><div class="stars"></div><div class="moon"></div><div class="arena-title">OBJECTIF : ATTEINDRE LE DRAPEAU</div><div class="road"></div><div class="obstacle">🪨</div><div class="runner" id="runner">🏃</div><div class="flag">🏁</div></div>
-<div class="bar"><div class="fill" id="fill"></div></div><div class="ends"><span>DÉPART</span><span>ARRIVÉE</span></div>
-<h2 class="section-title">👤 Nom du spectateur (simulation)</h2><div class="name-row"><input id="viewer" maxlength="24" placeholder="Ex. Alex" value="Spectateur"><button class="action secondary" style="flex:0 0 auto" onclick="document.getElementById('viewer').value='Spectateur'">Réinitialiser</button></div>
-<h2 class="section-title">🎁 Tester les cadeaux</h2><div class="gifts">
-<button class="gift" onclick="sendGift('Rose',1,'🌹')"><span class="emoji">🌹</span><span><b>Rose</b><small>Avance de 1</small></span></button>
-<button class="gift" onclick="sendGift('GG',5,'⭐')"><span class="emoji">⭐</span><span><b>GG</b><small>Avance de 5</small></span></button>
-<button class="gift" onclick="sendGift('Donut',10,'🍩')"><span class="emoji">🍩</span><span><b>Donut</b><small>Avance de 10</small></span></button>
-<button class="gift lion" onclick="sendGift('Lion',50,'🦁')"><span class="emoji">🦁</span><span><b>Lion</b><small>Avance de 50</small></span></button>
-</div><div id="message" role="status">En attente du premier cadeau…</div>
-<h2 class="section-title">🏆 Classement des spectateurs</h2><div id="board">Aucun participant pour le moment.</div>
-<h2 class="section-title">📜 Activité récente</h2><div id="events">Le journal apparaîtra ici.</div>
-<div class="actions"><button class="action" onclick="resetGame()">↻ Nouvelle partie</button><button class="action secondary" onclick="demoRun()">▶ Démo automatique</button></div>
-<p class="note">Prototype jouable : les boutons et la démo simulent des cadeaux. Les vrais cadeaux TikTok LIVE ne sont pas encore connectés. Aucun identifiant, mot de passe ou cookie TikTok n'est demandé.</p>
-</section></main>
+<body><div id="wrap">
+<header><h1>⭐ PIXEL QUEST LIVE</h1><div class="stats"><div class="pill">🪙 <b id="coins">0</b></div><div class="pill">❤️ <b id="lives">3</b></div><div class="pill">🏁 <b id="progress">0%</b></div></div></header>
+<div id="gamebox"><canvas id="game" width="960" height="540" aria-label="Jeu de plateforme"></canvas>
+<div id="overlay"><div class="modal"><h2 id="modalTitle">PIXEL QUEST</h2><p id="modalText">Cours, saute sur les plateformes, récupère les pièces et évite les créatures ! Atteins le portail à la fin du niveau.</p><button class="mainbtn" id="start">JOUER ▶</button><p style="font-size:12px;margin-bottom:0">Clavier : ← → ou A / D · Saut : ESPACE / ↑</p></div></div>
+<div class="touch"><div class="cluster"><button data-key="left">◀</button><button data-key="right">▶</button></div><div class="cluster"><button class="jump" data-key="jump">⬆</button></div></div></div>
+<div class="bottom"><div class="giftrow"><button data-gift="rose">🌹 Rose</button><button data-gift="gg">🎉 GG</button><button data-gift="donut">🍩 Donut</button><button data-gift="lion">🦁 Lion</button></div><button class="smallbtn" id="restart">↻ Recommencer</button></div>
+<p class="hint">Commandes : ← → / A D pour courir · ESPACE / ↑ pour sauter · Ramasse les pièces et rejoins le portail !</p>
+</div>
 <script>
-let progress=0,count=0,scores={},events=[];
-const $=id=>document.getElementById(id);
-function sendGift(giftName,steps,emoji,viewerName){
- if(progress>=100){$('message').textContent='🏆 Partie terminée ! Lance une nouvelle partie pour rejouer.';return}
- const who=(viewerName||$('viewer').value||'Spectateur').trim().slice(0,24)||'Spectateur';
- progress=Math.min(100,progress+steps);count++;scores[who]=(scores[who]||0)+steps;
- const line=emoji+' '+who+' a envoyé '+giftName+' (+'+steps+')';
- events.unshift(line);events=events.slice(0,8);render(line);
- if(progress===100)$('message').textContent='🏆 VICTOIRE ! Le héros a atteint l’arrivée !';
-}
-function render(message){
- $('percent').textContent=progress+'%';$('count').textContent=count;$('left').textContent=100-progress;
- $('fill').style.width=progress+'%';$('runner').style.left=(5+progress*.9)+'%';
- if(message)$('message').textContent=message;
- $('board').innerHTML=Object.entries(scores).sort((a,b)=>b[1]-a[1]).map((x,i)=>'<div class="entry"><span>'+(i+1)+'. '+escapeHTML(x[0])+'</span><b>'+x[1]+' pts</b></div>').join('')||'Aucun participant pour le moment.';
- $('events').innerHTML=events.map(x=>'<div class="event">'+escapeHTML(x)+'</div>').join('')||'Le journal apparaîtra ici.';
-}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function resetGame(){stopDemo();progress=0;count=0;scores={};events=[];render('Nouvelle partie ! À vous de jouer.');}
-let demoTimer=null;
-function demoRun(){if(demoTimer){stopDemo();return}const btn=document.querySelectorAll('.actions button')[1];btn.textContent='Ⅱ Arrêter la démo';let n=0;demoTimer=setInterval(()=>{if(progress>=100||n>=20){stopDemo();return}const samples=[['Rose',1,'🌹'],['GG',5,'⭐'],['Donut',10,'🍩']];const item=samples[n%samples.length];sendGift(item[0],item[1],item[2],'Invité '+(n%4+1));n++;},850);}
-function stopDemo(){if(demoTimer){clearInterval(demoTimer);demoTimer=null}const btn=document.querySelectorAll('.actions button')[1];if(btn)btn.textContent='▶ Démo automatique';}
-// Future live connector contract: dispatch a "tiktok-gift" CustomEvent with
-// detail { giftName, steps, emoji, viewerName }. The browser game remains independent
-// from the unofficial/official TikTok transport layer.
-window.addEventListener('tiktok-gift',event=>{const d=event.detail||{};sendGift(String(d.giftName||'Cadeau'),Math.max(0,Number(d.steps)||1),String(d.emoji||'🎁'),String(d.viewerName||'Spectateur'));});
+(()=>{const c=document.getElementById('game'),ctx=c.getContext('2d'),W=960,H=540;
+const $=id=>document.getElementById(id);let keys={left:false,right:false,jump:false},running=false,ended=false,cam=0,score=0,lives=3,frame=0,lastJump=false,particles=[],floaters=[],shake=0;
+const worldW=4400,groundY=475;
+const platforms=[{x:0,y:475,w:650},{x:720,y:475,w:400},{x:1210,y:475,w:530},{x:1830,y:475,w:500},{x:2410,y:475,w:520},{x:3010,y:475,w:430},{x:3520,y:475,w:880},
+{x:260,y:390,w:150},{x:500,y:330,w:140},{x:790,y:385,w:150},{x:1000,y:320,w:130},{x:1330,y:385,w:160},{x:1550,y:320,w:140},{x:1930,y:385,w:150},{x:2150,y:325,w:150},{x:2500,y:380,w:160},{x:2730,y:315,w:145},{x:3100,y:385,w:160},{x:3330,y:325,w:140},{x:3700,y:385,w:170},{x:3940,y:320,w:160}];
+const coins=[];[[300,350],[540,290],[830,345],[1040,280],[1370,345],[1590,280],[1970,345],[2190,285],[2540,340],[2770,275],[3140,345],[3370,285],[3740,345],[3980,280],[610,420],[1160,420],[1730,420],[2310,420],[2920,420],[3470,420]].forEach(([x,y])=>coins.push({x,y,taken:false}));
+const enemies=[{x:430,y:0,min:380,max:600,v:1.3,alive:true},{x:900,y:0,min:770,max:1080,v:1.6,alive:true},{x:1450,y:0,min:1280,max:1680,v:1.5,alive:true},{x:2040,y:0,min:1880,max:2280,v:1.8,alive:true},{x:2630,y:0,min:2470,max:2880,v:1.7,alive:true},{x:3220,y:0,min:3070,max:3390,v:1.8,alive:true},{x:3820,y:0,min:3690,max:4230,v:2,v:1.9,alive:true}];
+const player={x:70,y:390,w:34,h:48,vx:0,vy:0,on:false,face:1,inv:0};
+const goal={x:4240,y:365};
+function reset(){player.x=70;player.y=390;player.vx=player.vy=0;cam=0;score=0;lives=3;frame=0;coins.forEach(o=>o.taken=false);enemies.forEach(e=>e.alive=true);particles=[];floaters=[];ended=false;updateHud()}
+function updateHud(){$('coins').textContent=score;$('lives').textContent=lives;$('progress').textContent=Math.min(100,Math.floor(player.x/(goal.x)*100))+'%'}
+function burst(x,y,color,n=10){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.8)*6,life:35,color})}
+function floatText(x,y,t){floaters.push({x,y,t,life:55})}
+function jump(){if(player.on){player.vy=-12.8;player.on=false;burst(player.x+17,player.y+46,'#fff2a6',5)}}
+function hurt(){if(player.inv>0)return;lives--;player.inv=100;player.vy=-7;player.vx=-player.face*5;shake=12;burst(player.x+16,player.y+20,'#ff627a',18);if(lives<=0)finish(false);updateHud()}
+function finish(win){running=false;ended=true;$('modalTitle').textContent=win?'NIVEAU TERMINÉ ! 🏆':'PARTIE TERMINÉE';$('modalText').textContent=win?'Bravo ! Tu as atteint le portail et récolté '+score+' pièces.':'Les petites créatures ont eu raison de toi. Tu as récolté '+score+' pièces.';$('start').textContent='REJOUER ▶';$('overlay').classList.remove('hidden')}
+function start(){if(ended)reset();running=true;ended=false;$('overlay').classList.add('hidden');last=performance.now();requestAnimationFrame(loop)}
+let last=0;
+function update(){frame++;const accel=.72,max=5.1;if(keys.left){player.vx-=accel;player.face=-1}if(keys.right){player.vx+=accel;player.face=1}if(!keys.left&&!keys.right)player.vx*=.78;player.vx=Math.max(-max,Math.min(max,player.vx));if(keys.jump&&!lastJump)jump();lastJump=keys.jump;
+player.vy+=.58;player.vy=Math.min(14,player.vy);player.x+=player.vx;let oldY=player.y;player.y+=player.vy;player.on=false;
+for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+4&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.on=true}}
+if(player.x<0){player.x=0;player.vx=0}if(player.y>H+100){hurt();player.x=Math.max(cam+60,player.x-100);player.y=250;player.vy=0}
+if(player.inv>0)player.inv--;
+for(const coin of coins){if(!coin.taken&&Math.abs(player.x+17-coin.x)<27&&Math.abs(player.y+20-coin.y)<30){coin.taken=true;score++;burst(coin.x,coin.y,'#ffe36e',10);floatText(coin.x,coin.y-15,'+1');updateHud()}}
+for(const e of enemies){if(!e.alive)continue;e.x+=e.v;if(e.x<e.min||e.x>e.max)e.v*=-1;e.y=groundY-28;for(const p of platforms){if(e.x+30>p.x&&e.x<p.x+p.w&&p.y<groundY&&p.y>e.y-80)e.y=p.y-28}
+if(player.x+player.w>e.x&&player.x<e.x+32&&player.y+player.h>e.y&&player.y+player.h<e.y+32&&player.vy>1){e.alive=false;player.vy=-9;score+=3;burst(e.x+15,e.y,'#ff9b61',16);floatText(e.x,e.y-15,'+3');updateHud()}else if(player.x+player.w>e.x+4&&player.x<e.x+28&&player.y+player.h>e.y+5&&player.y<e.y+28){hurt()}}
+cam=Math.max(0,Math.min(worldW-W,player.x-W*.36));if(player.x+player.w>goal.x&&player.y+player.h>goal.y)finish(true);
+for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.life--}particles=particles.filter(p=>p.life>0);for(const f of floaters){f.y-=.7;f.life--}floaters=floaters.filter(f=>f.life>0);updateHud()}
+function cloud(x,y,s){ctx.fillStyle='#ffffffaa';ctx.fillRect(x,y,70*s,18*s);ctx.fillRect(x+15*s,y-15*s,35*s,30*s);ctx.fillRect(x+45*s,y-7*s,27*s,20*s)}
+function draw(){ctx.save();if(shake>0){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.8}
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#65caff');sky.addColorStop(1,'#c7f5ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.save();ctx.translate(-cam*.22,0);ctx.fillStyle='#77c98b';for(let i=0;i<13;i++){let x=i*390;ctx.beginPath();ctx.moveTo(x,475);ctx.quadraticCurveTo(x+100,270,x+210,475);ctx.quadraticCurveTo(x+300,330,x+390,475);ctx.fill()}for(let i=0;i<9;i++)cloud(i*570+40,70+(i%3)*55,1+(i%2)*.3);ctx.restore();
+ctx.save();ctx.translate(-cam,0);
+for(const p of platforms){ctx.fillStyle='#8c542d';ctx.fillRect(p.x,p.y,p.w,H-p.y+50);ctx.fillStyle='#55bd54';ctx.fillRect(p.x,p.y,p.w,13);ctx.fillStyle='#9be56a';for(let x=p.x+8;x<p.x+p.w-5;x+=28)ctx.fillRect(x,p.y+2,12,4);ctx.strokeStyle='#60391f';ctx.lineWidth=2;for(let x=p.x+20;x<p.x+p.w;x+=48)ctx.strokeRect(x,p.y+25,24,20)}
+for(let i=0;i<coins.length;i++){const o=coins[i];if(o.taken)continue;let bob=Math.sin(frame*.09+i)*4;ctx.fillStyle='#ffb92e';ctx.beginPath();ctx.ellipse(o.x,o.y+bob,9,13,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff18a';ctx.fillRect(o.x-2,o.y-8+bob,3,13)}
+for(let x=650;x<worldW;x+=490){if(platforms.some(p=>x>=p.x&&x<p.x+p.w&&p.y===475))continue;ctx.fillStyle='#5b452c';ctx.fillRect(x,groundY,34,25)}
+for(const e of enemies){if(!e.alive)continue;ctx.fillStyle='#9b4de0';ctx.beginPath();ctx.roundRect(e.x,e.y,32,28,9);ctx.fill();ctx.fillStyle='white';ctx.fillRect(e.x+7,e.y+7,6,7);ctx.fillRect(e.x+20,e.y+7,6,7);ctx.fillStyle='#24143a';ctx.fillRect(e.x+9,e.y+9,3,4);ctx.fillRect(e.x+22,e.y+9,3,4);ctx.fillStyle='#45215f';ctx.fillRect(e.x+5,e.y+24,8,5);ctx.fillRect(e.x+21,e.y+24,8,5)}
+// Finish portal
+ctx.fillStyle='#6338b7';ctx.fillRect(goal.x,goal.y,12,110);ctx.fillStyle='#ffe36e';ctx.beginPath();ctx.moveTo(goal.x+12,goal.y+4);ctx.lineTo(goal.x+75,goal.y+22);ctx.lineTo(goal.x+12,goal.y+43);ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(goal.x-12,goal.y+105,40,9);
+// Hero pixel adventurer
+if(!(player.inv>0&&Math.floor(frame/6)%2===0)){const x=player.x,y=player.y;ctx.fillStyle='#542b24';ctx.fillRect(x+5,y,24,10);ctx.fillRect(x+2,y+7,30,5);ctx.fillStyle='#ffd2a1';ctx.fillRect(x+7,y+10,21,16);ctx.fillStyle='#29264c';ctx.fillRect(x+19,y+17,4,4);ctx.fillStyle='#e84848';ctx.fillRect(x+4,y+27,27,13);ctx.fillStyle='#ffe36e';ctx.fillRect(x+12,y+28,7,10);ctx.fillStyle='#294eae';ctx.fillRect(x+5,y+39,10,7);ctx.fillRect(x+20,y+39,10,7);ctx.fillStyle='#34213b';let step=Math.sin(frame*.3)*3;ctx.fillRect(x+3,y+45,13,4+step);ctx.fillRect(x+19,y+45,13,4-step);ctx.fillStyle='#ffd2a1';ctx.fillRect(x+(player.face===1?28:0),y+29,7,7)}
+ctx.restore();
+for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/35);ctx.fillStyle=p.color;ctx.fillRect(p.x-cam,p.y,5,5)}ctx.globalAlpha=1;
+for(const f of floaters){ctx.globalAlpha=f.life/55;ctx.fillStyle='#fff6a6';ctx.font='bold 20px system-ui';ctx.fillText(f.t,f.x-cam,f.y)}ctx.globalAlpha=1;
+ctx.fillStyle='#10264d99';ctx.fillRect(12,12,190,30);ctx.fillStyle='white';ctx.font='bold 13px system-ui';ctx.fillText('PIXEL VALLEY  •  NIVEAU 1',23,32);ctx.restore()}
+function loop(t){if(!running)return;let dt=Math.min(2,(t-last)/16.67);last=t;for(let i=0;i<dt;i++)update();draw();if(running)requestAnimationFrame(loop)}
+function setKey(k,v){if(k in keys)keys[k]=v}
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','KeyA','KeyD','KeyW'].includes(e.code))e.preventDefault();if(e.code==='ArrowLeft'||e.code==='KeyA')setKey('left',true);if(e.code==='ArrowRight'||e.code==='KeyD')setKey('right',true);if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space')setKey('jump',true);if(e.code==='Enter'&&!running)start()});
+window.addEventListener('keyup',e=>{if(e.code==='ArrowLeft'||e.code==='KeyA')setKey('left',false);if(e.code==='ArrowRight'||e.code==='KeyD')setKey('right',false);if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space')setKey('jump',false)});
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;['pointerdown'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();setKey(k,true);b.setPointerCapture?.(e.pointerId)}));['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,e=>{e.preventDefault();setKey(k,false)}))});
+$('start').onclick=()=>start();$('restart').onclick=()=>{reset();start()};
+function gift(name,steps,emoji){player.vy=-Math.min(16,10+steps*.06);score+=Math.max(1,Math.floor(steps/5));burst(player.x+17,player.y,'#ffe36e',Math.min(35,10+steps));floatText(player.x,player.y-15,emoji+' +'+Math.floor(steps/5));updateHud()}
+const gifts={rose:[1,'🌹'],gg:[5,'🎉'],donut:[10,'🍩'],lion:[50,'🦁']};
+document.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{let [n,e]=gifts[b.dataset.gift];gift(b.dataset.gift,n,e)});
+window.addEventListener('tiktok-gift',e=>{const d=e.detail||{};gift(d.giftName||'gift',Number(d.steps)||5,d.emoji||'🎁');if(d.viewerName)floatText(player.x,player.y-35,String(d.viewerName).slice(0,18))});
+reset();draw();
+})();
 </script></body></html>
